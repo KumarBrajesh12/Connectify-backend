@@ -1,7 +1,7 @@
-import Page from '../models/page.model';
-import Post from '../models/post.model';
+import {Page} from '../models/page.model';
+import {Post} from '../models/post.model';
 
-export const getAllPagesWithPostCount = async (req, res) => {
+export const getAllPages = async (req, res) => {
   try {
     const pages = await Page.find();
     const pagesWithPosts = await Promise.all(pages.map(async (page) => {
@@ -19,7 +19,7 @@ export const getAllPagesWithPostCount = async (req, res) => {
   }
 };
 
-export const getPostsForPage = async (req, res) => {
+export const getAllPostsOfPage = async (req, res) => {
   const pageId = req.params.pageId;
   try {
     const posts = await Post.find({ page: pageId });
@@ -28,4 +28,9 @@ export const getPostsForPage = async (req, res) => {
     console.error('Error:', error);
     res.status(500).json({ error: 'Internal Server Error' });
   }
+};
+
+export const changeVisibiltyOfPost = async (req, res) => {
+  try {
+  } catch (error) {}
 };

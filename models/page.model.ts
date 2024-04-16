@@ -1,6 +1,13 @@
-// models/Page.js
-import mongoose, { Document, Schema } from "mongoose";
-const pageSchema = new Schema({
+import mongoose, { Document, Schema, Model } from "mongoose";
+
+// Define the interface for a page document
+interface IPage extends Document {
+  name: string;
+  // Add other fields as needed
+}
+
+// Define the schema for a page
+const pageSchema: Schema<IPage> = new Schema<IPage>({
   name: {
     type: String,
     required: true,
@@ -8,6 +15,7 @@ const pageSchema = new Schema({
   // Add other fields as needed
 });
 
-const Page = mongoose.model('Page', pageSchema);
+// Create the Page model
+const Page: Model<IPage> = mongoose.model<IPage>('Page', pageSchema);
 
-export default Page;
+export { Page, IPage };

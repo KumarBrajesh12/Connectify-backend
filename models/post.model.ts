@@ -1,6 +1,24 @@
-import mongoose, { Document, Schema } from "mongoose";
+import mongoose, { Document, Schema, Model } from "mongoose";
 
-const postSchema = new Schema({
+// Define the interface for a post document
+interface IPost extends Document {
+  title: string;
+  content: string;
+  isPostPublic: boolean;
+  createdBy: mongoose.Types.ObjectId;
+  page: mongoose.Types.ObjectId;
+  channel: mongoose.Types.ObjectId;
+  likes: mongoose.Types.ObjectId[];
+  comments: {
+    user: mongoose.Types.ObjectId;
+    text: string;
+    createdAt: Date;
+  }[];
+  // Add other fields as needed
+}
+
+// Define the schema for a post
+const postSchema: Schema<IPost> = new Schema<IPost>({
   title: {
     type: String,
     required: true,
@@ -9,10 +27,23 @@ const postSchema = new Schema({
     type: String,
     required: true,
   },
+  isPostPublic:{
+    type: Boolean,
+    required: true,
+    default: true,
+  },
+  createdBy: {
+    type: Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+  },
   page: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Page',
-    required: true,
+  },
+  channel: {
+    type: Schema.Types.ObjectId,
+    ref: 'Channel',
   },
   likes: [
     {
@@ -41,6 +72,7 @@ const postSchema = new Schema({
   // Add other fields as needed
 });
 
-const Post = mongoose.model('Post', postSchema);
+// Create the Post model
+const Post: Model<IPost> = mongoose.model<IPost>('Post', postSchema);
 
-export default Post;
+export { Post, IPost };
