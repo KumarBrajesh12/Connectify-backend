@@ -3,6 +3,8 @@ import mongoose, { Document, Schema, Model } from "mongoose";
 // Define the interface for a page document
 interface IPage extends Document {
   name: string;
+  pagePhoto?: string;
+  posts: mongoose.Types.ObjectId[];
   // Add other fields as needed
 }
 
@@ -12,6 +14,11 @@ const pageSchema: Schema<IPage> = new Schema<IPage>({
     type: String,
     required: true,
   },
+  pagePhoto: String,
+  posts: [{
+    type: Schema.Types.ObjectId,
+    ref: 'Post',
+  }],
   // Add other fields as needed
 });
 

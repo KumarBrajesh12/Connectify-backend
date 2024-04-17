@@ -8,6 +8,7 @@ interface IChannel extends Document {
   followers: mongoose.Types.ObjectId[];
   teamMembers: mongoose.Types.ObjectId[];
   posts: mongoose.Types.ObjectId[];
+  admins: mongoose.Types.ObjectId[];
 }
 
 const channelSchema: Schema<IChannel> = new Schema<IChannel>({
@@ -39,6 +40,10 @@ const channelSchema: Schema<IChannel> = new Schema<IChannel>({
     type: Schema.Types.ObjectId,
     ref: 'Post',
   }],
+  admins :[{
+    type : Schema.Types.ObjectId,
+    ref: 'User'
+  }]
 }, { timestamps: true });
 
 const Channel: Model<IChannel> = mongoose.model<IChannel>('Channel', channelSchema);

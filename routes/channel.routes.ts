@@ -1,5 +1,5 @@
 import express from 'express';
-import { createChannel, updateChannelSetting, deleteChannel, getAllChannels, createChannelPost, getAllChannelPosts } from '../controllers/channel.controller';
+import { createChannel, updateChannelSetting, deleteChannel, getAllChannels, createChannelPost, getAllChannelPosts, deleteChannelPost } from '../controllers/channel.controller';
 import { authenticateUser } from '../middlewares/auth.middleware';
 
 const channelRouter = express.Router();
@@ -8,18 +8,21 @@ const channelRouter = express.Router();
 channelRouter.post('/create-channel',authenticateUser, createChannel);
 
 // Update channel settings
-channelRouter.put('/:id',authenticateUser, updateChannelSetting);
+channelRouter.put('/:channelId',authenticateUser, updateChannelSetting);
 
 // Delete a channel
-channelRouter.delete('/:id',authenticateUser, deleteChannel);
+channelRouter.delete('/:channelId',authenticateUser, deleteChannel);
 
 // Get all channels
 channelRouter.get('/', getAllChannels);
 
 // Create a new post in a channel
-channelRouter.post('/:id/posts', createChannelPost);
+channelRouter.post('/:channelId/posts',authenticateUser, createChannelPost);
 
 // Get all posts in a channel
-channelRouter.get('/:id/posts', getAllChannelPosts);
+channelRouter.get('/:channelId/posts', getAllChannelPosts);
+
+// Delete channel post
+channelRouter.delete('/:id/:postId',authenticateUser, deleteChannelPost);
 
 export default channelRouter;

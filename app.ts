@@ -6,7 +6,6 @@ import cookieParser from 'cookie-parser';
 import connectToDB from './db/dbConnection';
 import userRouter from './routes/user.route';
 import pageRouter from './routes/pages.route';
-import postRoutes from './routes/post.routes';
 import channelRoute from './routes/channel.routes'
 
 dotenv.config();
@@ -25,8 +24,7 @@ connectToDB();
 // Routes
 app.use('/user', userRouter);
 app.use('/pages', pageRouter);
-app.use('/posts', postRoutes)
-app.use('/channels', channelRoute)
+app.use('/channels', channelRoute);
 
 // Start the server
 app.listen(PORT, () => {
