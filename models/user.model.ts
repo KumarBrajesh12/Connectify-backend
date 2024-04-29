@@ -6,6 +6,7 @@ interface IUser {
   username: string;
   email: string;
   password: string;
+  profilePhoto?: string,
   refreshToken: string | null;
   isProfilePublic: boolean;
   dateOfBirth?: Date;
@@ -49,6 +50,9 @@ const userSchema = new Schema<IUser & Document>({
   password: {
     type: String,
     required: true,
+  },
+  profilePhoto:{
+    type: String,
   },
   refreshToken: {
     type: String,

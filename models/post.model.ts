@@ -4,6 +4,7 @@ import mongoose, { Document, Schema, Model } from "mongoose";
 interface IPost extends Document {
   title: string;
   content: string;
+  file?: string;
   isPostPublic: boolean;
   createdBy: mongoose.Types.ObjectId;
   page: mongoose.Types.ObjectId;
@@ -26,6 +27,9 @@ const postSchema: Schema<IPost> = new Schema<IPost>({
   content: {
     type: String,
     required: true,
+  },
+  file:{
+    type:String,
   },
   isPostPublic:{
     type: Boolean,

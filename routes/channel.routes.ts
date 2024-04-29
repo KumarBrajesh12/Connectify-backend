@@ -23,6 +23,10 @@ channelRouter.post('/:channelId/posts',authenticateUser, createChannelPost);
 channelRouter.get('/:channelId/posts', getAllChannelPosts);
 
 // Delete channel post
-channelRouter.delete('/:id/:postId',authenticateUser, deleteChannelPost);
+channelRouter.delete('/:channelId/:postId',authenticateUser, deleteChannelPost);
+
+//Create page on the specific channel
+channelRouter.post('/:channelId/:postId',authenticateUser, deleteChannelPost);
+
 
 export default channelRouter;

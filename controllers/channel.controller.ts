@@ -24,7 +24,7 @@ export const createChannel = async (req: Request, res: Response) => {
         isChannelPublic,
         createdBy,
         followers,
-        teamMembers,
+        teamMembers:[createdBy],
         posts,
         admins: [createdBy], // Set the createdBy user as the admin
       });
@@ -196,43 +196,49 @@ export const getAllChannelPosts = async (req: Request, res: Response) => {
 
 // Function to delete post in a channel
 export const deleteChannelPost = async (req: Request, res: Response) => {
-    try {
+  try {
       const postId = req.params.postId;
-  
+      const currentUserId = getCurrentUserId(req);
+      const channelId  = req.params.channelId;
+
       // Find the post
       const existingPost = await Post.findById(postId);
-  
+
       // Check if the post exists
       if (!existingPost) {
-        return res.status(404).json({ error: 'Post not found' });
+          return res.status(404).json({ error: 'Post not found' });
       }
-  
-      // Check if the current user is the creator of the post
-      const currentUserId = getCurrentUserId(req);
-      if (existingPost.createdBy.toString() !== currentUserId) {
-        return res.status(403).json({ error: 'Unauthorized: You are not the creator of this post' });
+
+      // Check if the current user is the creator of the post or admin of the channel
+      if (existingPost.createdBy.toString() !== currentUserId && !isAdminOrMemberOfChannel(channelId, currentUserId)) {
+          return res.status(403).json({ error: 'Unauthorized: You are not authorized to delete this post' });
       }
-  
+
       // Delete the post
       await Post.findByIdAndDelete(postId);
-  
-      // Find the page and remove the post from its posts array
-      const pageId = req.params.pageId;
-      const page = await Page.findById(pageId);
-  
-      // Check if the page exists
-      if (!page) {
-        return res.status(404).json({ error: 'Page not found' });
+
+      // Remove the post's object ID from the channel's posts array
+      const channel = await Channel.findById(channelId);
+      if (!channel) {
+          return res.status(404).json({ error: 'Channel not found' });
       }
-  
-      // Filter out the deleted post from the page's posts array
-      page.posts = page.posts.filter((post) => post.toString() !== postId);
-      await page.save();
-  
+      channel.posts = channel.posts.filter(post => post.toString() !== postId);
+      await channel.save();
+
       // Return success message
       res.status(200).json({ message: 'Post deleted successfully' });
-    } catch (error) {
+  } catch (error) {
       console.error('Error deleting post:', error);
       res.status(500).json({ error: 'Internal Server Error' });
-    }
+  }
 };
+
+const isAdminOrMemberOfChannel = async (channelId: string, userId: any): Promise<boolean> => {
+  const channel = await Channel.findById(channelId).populate('teamMembers', 'admins');
+  if (!channel) {
+      return false;
+  }
+  const user = channel.teamMembers.find(member => member._id.toString() === userId);
+  return user !== undefined || channel.admins.includes(userId);
+};
+

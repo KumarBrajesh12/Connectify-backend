@@ -5,7 +5,7 @@ interface IPage extends Document {
   name: string;
   pagePhoto?: string;
   posts: mongoose.Types.ObjectId[];
-  // Add other fields as needed
+  members: mongoose.Types.ObjectId[]; // Added members field
 }
 
 // Define the schema for a page
@@ -18,6 +18,10 @@ const pageSchema: Schema<IPage> = new Schema<IPage>({
   posts: [{
     type: Schema.Types.ObjectId,
     ref: 'Post',
+  }],
+  members: [{ // Define members field as an array of ObjectIds referencing the User model
+    type: Schema.Types.ObjectId,
+    ref: 'User',
   }],
   // Add other fields as needed
 });
