@@ -119,7 +119,8 @@ export const getConversations = async (req: Request, res: Response) => {
         const userName = await getUsernameById(otherUserId); // Await the getUsernameById function call
         conversations[otherUserId] = {
           lastMessageTime: message.timestamp,
-          userName
+          userName,
+          senderId:otherUserId
         };
       }
     }
